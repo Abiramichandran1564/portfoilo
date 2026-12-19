@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Abirami | Information Technology Postgraduate</title>
+<meta name="description" content="Portfolio of C Abirami, M.Sc Information Technology student at Bharathiar University, Tirupur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1a2e;
+  --surface:#11243d;
+  --line:#22385a;
+  --text:#eef2f7;
+  --muted:#93a4ba;
+  --accent:#e8c9a0;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{font-family:var(--serif);font-size:1.6rem;font-weight:600;text-decoration:none}
+nav{display:flex;gap:24px;font-size:.95rem}
+nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center;padding:48px 0 96px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3.4rem,9vw,6.6rem);line-height:.95}
+.lead{margin-top:28px;max-width:30em;color:var(--muted);font-size:1.12rem}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-block;padding:13px 28px;border:1px solid var(--accent);border-radius:999px;text-decoration:none;font-size:.97rem;transition:.2s}
+.btn.solid{background:var(--accent);color:#0b1a2e;font-weight:500}
+.btn.solid:hover{background:var(--text);border-color:var(--text)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:#0b1a2e}
+
+.portrait{position:relative;max-width:420px;justify-self:end;width:100%}
+.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:220px 220px 10px 10px}
+.portrait::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--accent);border-radius:220px 220px 10px 10px;z-index:-1}
+.badge{position:absolute;left:-18px;bottom:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.badge b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--accent)}
+
+section{padding:84px 0;border-top:1px solid var(--line)}
+section h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.1;margin-bottom:40px}
+.cols{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+.cols h2{margin-bottom:0}
+.about p{max-width:36em;color:#cdd6e2}
+.about p+p{margin-top:18px}
+
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;transition:transform .25s,border-color .25s}
+a.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h3{font-family:var(--serif);font-weight:600;font-size:1.65rem;line-height:1.2}
+.card p{margin-top:8px;color:var(--muted);font-size:.98rem}
+.tag{display:inline-block;margin-top:16px;font-size:.92rem;color:var(--accent)}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:16px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:#cdd6e2;font-size:.95rem}
+.sub-h{font-family:var(--serif);font-weight:600;font-size:1.6rem;margin:44px 0 6px}
+
+.timeline{list-style:none;border-left:1px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 36px 32px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-6px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.timeline .yr{color:var(--accent);font-size:.92rem}
+.timeline .name{display:block;font-family:var(--serif);font-weight:600;font-size:1.6rem;line-height:1.25}
+.timeline small{display:block;color:var(--muted);font-size:.97rem}
+
+.contact h2{margin-bottom:12px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:30em}
+.contact dl{display:grid;grid-template-columns:130px 1fr}
+.contact dt,.contact dd{padding:18px 0;border-bottom:1px solid var(--line)}
+.contact dt{color:var(--muted)}
+.contact dd a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.contact dd a:hover{border-color:var(--accent)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  .hero{grid-template-columns:1fr;gap:48px;padding:24px 0 72px}
+  .portrait{order:-1;max-width:340px;justify-self:start;margin-left:6px}
+  .cols{grid-template-columns:1fr;gap:28px}
+  section{padding:64px 0}
+  nav{gap:16px}
+}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  nav a:nth-child(n+4){display:none}
+  .badge{left:8px}
+  .contact dl{grid-template-columns:1fr}
+  .contact dt{padding-bottom:0;border-bottom:0}
+  .contact dd{padding-top:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top">C Abirami</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>C Abirami</h1>
+        <p class="lead">Information Technology postgraduate from Tirupur, looking for an entry-level opportunity in the IT industry.</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="photo.jpg" alt="Portrait of C Abirami in a black blazer">
+        <div class="badge"><b>M.Sc IT</b>Open to entry-level IT roles</div>
+      </div>
+    </div>
+
+    <section id="about" class="cols about">
+      <h2>About</h2>
+      <div>
+        <p>I am a motivated Information Technology postgraduate. I completed my B.Sc in Information Technology and am now pursuing an M.Sc in Information Technology at Bharathiar University.</p>
+        <p>I have foundational knowledge of HTML, CSS, Java and MS Office, and practical project experience in web application development. I enjoy learning new technologies and working in a collaborative team.</p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Programming</h3>
+          <ul class="chips"><li>Python</li><li>Java</li><li>C</li></ul>
+        </div>
+        <div class="card">
+          <h3>Web development</h3>
+          <ul class="chips"><li>HTML5</li><li>CSS</li></ul>
+        </div>
+        <div class="card">
+          <h3>Productivity tools</h3>
+          <ul class="chips"><li>MS Office</li><li>MS Word</li><li>MS Excel</li></ul>
+        </div>
+        <div class="card">
+          <h3>Professional</h3>
+          <ul class="chips"><li>Communication</li><li>Problem solving</li><li>Teamwork</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid2">
+        <a class="card" href="https://abi-tau-five.vercel.app/" target="_blank" rel="noopener">
+          <h3>Final-year project, M.Sc IT</h3>
+          <p>The final project for my Master of Information Technology, live on the web.</p>
+          <span class="tag">Open live project</span>
+        </a>
+        <div class="card">
+          <h3>Search Engine for Tirupur Smart City</h3>
+          <p>A web application to search for information about Tirupur Smart City. HTML for the frontend and Python for the backend.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <h2>Certificates</h2>
+      <div class="grid2">
+        <a class="card" href="certificates/data-science-python.pdf" target="_blank" rel="noopener">
+          <h3>Data Science using Python</h3>
+          <p>International Level Student Workshop 2k24, A.V.P. College of Arts and Science with Brainovision. 19 to 23 February 2024.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        <a class="card" href="certificates/hackbeyondlimits.pdf" target="_blank" rel="noopener">
+          <h3>HackBeyondLimits</h3>
+          <p>Participation in the hackathon organised by Rathinam College of Arts and Sciences.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        <a class="card" href="certificates/rbi-quiz.pdf" target="_blank" rel="noopener">
+          <h3>RBI@90 Nationwide Online Quiz</h3>
+          <p>Participation certificate from the Reserve Bank of India, 19 September 2024.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        <a class="card" href="certificates/indian-heritage-quiz.pdf" target="_blank" rel="noopener">
+          <h3>Indian Culture and Heritage e-Quiz</h3>
+          <p>Scored 100% in the national level quiz by Kuriakose Gregorios College, Pampady.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        <a class="card" href="certificates/spoken-english.pdf" target="_blank" rel="noopener">
+          <h3>Basic Spoken English</h3>
+          <p>Two-day online course completed at Enguru Spoke, Skill India.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        <!-- Akka-dhu nu confirm aana mattum, indha comment lines-a remove pannunga
+        <a class="card" href="certificates/freedom-with-ai.pdf" target="_blank" rel="noopener">
+          <h3>Freedom with AI Masterclass</h3>
+          <p>Course completion certificate from Freedom with AI.</p>
+          <span class="tag">View certificate</span>
+        </a>
+        -->
+      </div>
+      <h3 class="sub-h">Also completed</h3>
+      <ul class="chips">
+        <li>Java Programming</li>
+        <li>Basic Front-End Development using HTML</li>
+        <li>Cisco Packet Tracer, Cisco Networking Academy</li>
+        <li>MATLAB Onramp, MathWorks</li>
+        <li>Gemini Certified Student (K12), Google for Education</li>
+      </ul>
+    </section>
+
+    <section id="education" class="cols">
+      <h2>Education</h2>
+      <ul class="timeline">
+        <li>
+          <span class="yr">2025 to present</span>
+          <span class="name">M.Sc Information Technology</span>
+          <small>Bharathiar University</small>
+        </li>
+        <li>
+          <span class="yr">2022 to 2025</span>
+          <span class="name">B.Sc Information Technology</span>
+          <small>Bharathiar University, CGPA 8.9</small>
+        </li>
+        <li>
+          <span class="yr">2021 to 2022</span>
+          <span class="name">Higher Secondary (HSC)</span>
+          <small>Shri Saraswati Girls Higher Secondary School, 85.3%</small>
+        </li>
+      </ul>
+    </section>
+
+    <section id="strengths" class="cols">
+      <h2>Strengths</h2>
+      <div>
+        <ul class="chips" style="margin-top:0">
+          <li>Leadership</li><li>Problem solving</li><li>Communication</li><li>Teamwork</li><li>Quick learner</li>
+        </ul>
+        <h3 class="sub-h">Languages</h3>
+        <ul class="chips">
+          <li>Tamil</li><li>English</li><li>Kannada</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <p class="sub">Open to entry-level opportunities in IT. Reach me by email, phone or LinkedIn.</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:abiramabi4686@gmail.com">abiramabi4686@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+917339601902">+91 73396 01902</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/abirami-c-a2b17b454" target="_blank" rel="noopener">linkedin.com/in/abirami-c</a></dd>
+        <dt>Location</dt><dd>Tirupur, Tamil Nadu</dd>
+        <dt>Resume</dt><dd><a href="resume.pdf" target="_blank" rel="noopener">Download resume (PDF)</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 C Abirami</footer>
+</footer>
+</div>
+</body>
+</html>
